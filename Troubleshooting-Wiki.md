@@ -65,3 +65,13 @@ __Symptom__: An error like this is output:
 Possible issues:
   - __Cause__: Your minimum-stability in composer.json is too high. __Solution__: Lower the minimum-stability in composer.json.
   - __Cause__: No stable package exists for the listed package. __Solution__: Change the version constraint for the package in composer.json.
+
+***
+
+__Scenario__: Executing `composer update`.
+
+__Symptom__: `Class PhantomInstaller\Installer is not autoloadable, can not call post-update-cmd script`
+
+Possible issues:
+  - __Cause__: You do not have PhantomJS installed, but you're calling a PhantomJS method in a post-update-cmd script. __Solution 1__: Remove the post-update-cmd script from composer.json. __Solution 2__: Require jakoch/phantomjs-installer in your composer.json.
+  - __Cause__: [cause]. __Solution__: [solution]
