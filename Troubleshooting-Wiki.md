@@ -54,4 +54,14 @@ This is typically caused by drush failing to persistently SSH into the remote ma
 __Possible issues__:
   - __Cause__: Multiple VMs are running on the same IP. __Solution__: shut down other VMs.
 
+***
 
+__Scenario__: Executing `composer update`.
+
+__Symptom__: An error like this is output:
+
+    The requested package drupal/[something] *@stable is satisfiable by drupal/[something][...] but these conflict with your requirements or minimum-stability.
+
+Possible issues:
+  - __Cause__: Your minimum-stability in composer.json is too high. __Solution__: Lower the minimum-stability in composer.json.
+  - __Cause__: No stable package exists for the listed package. __Solution__: Change the version constraint for the package in composer.json.
