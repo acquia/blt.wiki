@@ -17,6 +17,6 @@ The Roadmap is a list of [BLT Milestones](https://github.com/acquia/blt/mileston
 
 #### Milestones
 
-1. [Acquia Pipelines integration](https://github.com/acquia/blt/milestone/1).
+1. [Acquia Pipelines integration](https://github.com/acquia/blt/milestone/1)
 1. [Configuration Management](https://github.com/acquia/blt/milestone/3)
 1. [Frontend automation and documentation](https://github.com/acquia/blt/milestone/2)
