@@ -13,9 +13,24 @@ We use [GitHub Milestones](https://github.com/acquia/blt/milestones/) as a means
 
 ## Roadmap
 
-The Roadmap is a list of [BLT Milestones](https://github.com/acquia/blt/milestones/) organized in priority order.
+#### Ongoing goals
 
-#### Milestones
+1. Stay up-to-date with Drupal community projects (core and contrib) and best practices
+1. Improve integration with Acquia Products
+1. Continuously improve stability via:
+    - Integration tests
+    - Functional tests
+    - Unit tests
+1. Improve BLT's user experience by providing:
+    - Verify of configuration and local machine
+    - Notify user of issues and prompt user with options to resolve 
+1. Improve documentation.
+    - High-level explanations of BLT's purpose and approach.
+    - Step-by-step instructions for required BLT tasks
+
+#### Prioritized Milestones
+
+The following is a list of [BLT Milestones](https://github.com/acquia/blt/milestones/) organized in priority order.
 
 1. [Acquia Pipelines integration](https://github.com/acquia/blt/milestone/1)
 1. [Configuration Management](https://github.com/acquia/blt/milestone/3)
