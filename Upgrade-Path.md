@@ -17,9 +17,11 @@ Update dependencies to use latest versions of Drupal core and Lightning.
 
 Add core patch to support configuration import from profiles (this is manual, there is no command):
 
+        "patches": {
             "drupal/core": {
                 "Allow a profile to be installed from existing config": "https://www.drupal.org/files/issues/2788777-91.patch"
             }
+         }
 
 
 Execute database updates and export modified configuration to disk.
