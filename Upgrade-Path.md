@@ -52,3 +52,6 @@ Commit your changes and test that everything works as expected.
 
 ## Cog build process workaround
 
+Add new dependencies to your custom theme's package.json:
+
+    npm install --save-dev eslint-config-airbnb eslint-plugin-jsx-a11y@5.1.1 eslint-plugin-import@2.7.0 eslint-plugin-react@7.4.0 eslint@4.7.2 eslint-config-airbnb@15.1.0
