@@ -1,0 +1,49 @@
+# Drupal 8.3 => 8.4 upgrade guidance
+
+Upgrading from Drupal 8.32 8.4 requires a number of manual update steps.  There are two main reasons for this:
+* [Drush 9 does not support importing configuration during installation](https://github.com/drush-ops/drush/issues/2953) (unless you're using the minimal profile)
+*  8.4 introduces many changes to cores JavaScript configuration. This is incompatible with Cog's node JS dependencies.
+
+## Configuration import workaround
+
+Start with a fresh database either via `blt sync` or `blt setup`:
+
+    blt setup
+
+Update dependencies to use latest versions of Drupal core and Lightning.
+
+    composer require acquia/blt:8.9.x-dev acquia/lightning:^2.2.0-alpha1 drupal/core:8.4.x-dev --update-with-dependencies
+
+
+Add core patch to support configuration import from profiles (this is manual, there is no command):
+
+            "drupal/core": {
+                "Allow a profile to be installed from existing config": "https://www.drupal.org/files/issues/2788777-91.patch"
+            }
+
+
+Execute database updates and export modified configuration to disk.
+    drush updb
+    drush pm-uninstall bartik
+    drush cex -y
+
+Modify your custom profile's [profile-name].info.yml file, indicating that configuration should be imported during profile installation:
+    ./vendor/bin/yaml-cli update:value docroot/profiles/custom/[profile-name]/[profile-name].info.yml config_install true
+
+Modify BLTs project.yml, indicating that the `--config-dir` option should not be used during `drush site-install`.
+    ./vendor/bin/yaml-cli update:value blt/project.yml setup.drupal.install.import-config false
+
+Re-install Drupal and re-export configuration, as the new version of core may export configuration differently.
+    
+    blt setup
+    drush cr
+    drush cex -y
+
+Commit your changes and test that everything works as expected.
+
+    git add -A
+    git commit -m "Updating from Drupal 8.3.x to 8.4.0."
+    blt setup
+
+## Cog build process workaround
+
