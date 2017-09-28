@@ -14,6 +14,7 @@ Update dependencies to use latest versions of Drupal core and Lightning.
 
     composer require acquia/blt:8.9.x-dev acquia/lightning:^2.2.0-alpha1 drupal/core:8.4.x-dev --update-with-dependencies
 
+@todo Complete instructions, re-factoring of Cog is necessary.
 
 Add core patch to support configuration import from profiles (this is manual, there is no command):
 
