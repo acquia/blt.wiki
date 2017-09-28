@@ -57,7 +57,7 @@ Drupal 8.4 adds new JavaScript packages that are not compatible with previous ve
 
 Update to the latest version of Cog:
 
-    composer require acquia/cog:^1.10.0
+    composer require drupal/cog:^1.10.0
 
 `cd` into your custom theme directory and execute the following:
 
