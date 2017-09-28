@@ -23,14 +23,17 @@ Add core patch to support configuration import from profiles (this is manual, th
 
 
 Execute database updates and export modified configuration to disk.
+
     drush updb
     drush pm-uninstall bartik
     drush cex -y
 
 Modify your custom profile's [profile-name].info.yml file, indicating that configuration should be imported during profile installation:
+
     ./vendor/bin/yaml-cli update:value docroot/profiles/custom/[profile-name]/[profile-name].info.yml config_install true
 
 Modify BLTs project.yml, indicating that the `--config-dir` option should not be used during `drush site-install`.
+
     ./vendor/bin/yaml-cli update:value blt/project.yml setup.drupal.install.import-config false
 
 Re-install Drupal and re-export configuration, as the new version of core may export configuration differently.
