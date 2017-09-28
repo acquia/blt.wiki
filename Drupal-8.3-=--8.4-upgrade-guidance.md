@@ -46,6 +46,7 @@ Commit your changes and test that everything works as expected.
     git add -A
     git commit -m "Updating from Drupal 8.3.x to 8.4.0."
     blt setup
+    blt tests
 
 ## Cog build process workaround
 
