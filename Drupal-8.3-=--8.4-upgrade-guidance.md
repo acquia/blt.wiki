@@ -1,5 +1,3 @@
-# Drupal 8.3 => 8.4 upgrade guidance
-
 Upgrading from Drupal 8.32 8.4 requires a number of manual update steps.  There are two main reasons for this:
 * [Drush 9 does not support importing configuration during installation](https://github.com/drush-ops/drush/issues/2953) (unless you're using the minimal profile)
 *  8.4 introduces many changes to cores JavaScript configuration. This is incompatible with Cog's node JS dependencies.
