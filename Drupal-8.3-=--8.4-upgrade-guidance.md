@@ -53,7 +53,13 @@ Commit your changes and test that everything works as expected.
 
 ## Cog build process workaround
 
-Add new dependencies to your custom theme's package.json:
+Drupal 8.4 adds new JavaScript packages that are not compatible with previous versions of Cog. If you're using a cog based theme, you must add new node dependencies to it and update some of your scripts to use those new dependencies.
+
+Update to the latest version of Cog:
+
+    composer require acquia/cog:^1.10.0
+
+`cd` into your custom theme directory and execute the following:
 
     npm install --save-dev eslint-config-airbnb eslint-plugin-jsx-a11y@5.1.1 eslint-plugin-import@2.7.0 eslint-plugin-react@7.4.0 eslint@4.7.2 eslint-config-airbnb@15.1.0
 
