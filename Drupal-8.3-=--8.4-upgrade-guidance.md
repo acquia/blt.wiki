@@ -1,14 +1,17 @@
-BLT 8.9.5+ is compatible with Drupal 8.4. 
+BLT 8.9.5+ is compatible with [Drupal 8.4](https://groups.drupal.org/node/517148). 
 
 That is to say, BLT 8.9.5+ will permit you to install Drupal 8.4 and all of its dependencies (e.g., Drush 9, Lightning 2.2+, Symfony 3, etc.) and BLT's own code will continue to to execute correctly.
 
-However, upgrading from Drupal 8.3 to 8.4 requires a number of manual update steps.  
+However, upgrading from Drupal 8.3 to 8.4 requires a number of manual update steps to make your application and custom theme compatible with the new version of core.  
 
-There are two main reasons for this:
-* [Drush 9 does not support importing configuration during installation](https://github.com/drush-ops/drush/issues/2953) (unless you're using the minimal profile)
-*  8.4 introduces many changes to cores JavaScript configuration. This is incompatible with Cog's node JS dependencies.
+There are three main reasons for this:
+* Drupal 8.4 requires new major versions of important packages like Symphony. This is incompatible with some contributed modules (e.g., entity_pilot).
+* Drupal 8.4 requires Drush 9 (technically [Drush 8 + Drupal 8.4 works but is unsupported](https://www.drupal.org/node/2874827)). Drush 9 itself is only in beta, deprecates many common commands, and [does not support importing configuration during installation](https://github.com/drush-ops/drush/issues/2953) (unless you're using the minimal profile). This creates a tricky situation.
+* Drupal 8.4 introduces many changes to core's JavaScript packages. Notably, the new requirement for eslint is incompatible with [Cog](https://github.com/acquia-pso/cog)'s node JS dependencies. jQuery has also been updated from version 2 to version 3. This may break your theme.
 
 ## Configuration import workaround
+
+Almost all BLT builds import configuration during site install. To make this continue working with Drush 9, you must make the following modifications to your application.
 
 Start with a fresh database either via `blt sync` or `blt setup`:
 
