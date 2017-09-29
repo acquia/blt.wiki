@@ -71,4 +71,4 @@ Next, you must modify a few scripts in your custom theme. The purpose of this is
 * .eslintignore
 * gulpfile.js
 
-Please see [this change set](https://github.com/acquia-pso/canary/pull/153/commits/47a4da4d0d010107063e9264a1cb8798ef9b3cf9) in Canary for specific line changes.
+Please see [this change set](https://gist.github.com/grasmash/09a3cb608fa4be8f40494f4abd8537e6) in Canary for specific line changes.
