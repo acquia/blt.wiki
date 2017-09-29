@@ -17,7 +17,7 @@ Start with a fresh database either via `blt sync` or `blt setup`:
 
     blt setup
 
-Update dependencies to use latest versions of Drupal core and Lightning.
+Update dependencies to use latest versions of Drupal core and Lightning **the example below uses alpha and dev versions of packages, as this is being written prior to the official release**.
 
     composer require acquia/blt:8.9.x-dev acquia/lightning:^2.2.0-alpha1 drupal/core:8.4.x-dev --update-with-dependencies
 
