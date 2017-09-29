@@ -58,12 +58,14 @@ Commit your changes and test that everything works as expected.
 
 Drupal 8.4 adds new JavaScript packages that are not compatible with previous versions of Cog. If you're using a cog based theme, you must add new node dependencies to it and update some of your scripts to use those new dependencies.
 
-Update to the latest version of Cog:
-
-    composer require drupal/cog:^1.10.0
-
 `cd` into your custom theme directory and execute the following:
 
     npm install --save-dev eslint-config-airbnb eslint-plugin-jsx-a11y@5.1.1 eslint-plugin-import@2.7.0 eslint-plugin-react@7.4.0 eslint@4.7.2 eslint-config-airbnb@15.1.0
 
-@todo Complete documentation, Cog likely needs to be re-factored.
+Next, you must modify a few scripts in your custom theme. The purpose of this is to avoid namespace collisions between the `gulp-eslint` and the `eslint` packages.  The following files must be modified:
+
+* gulp-tasks/lint-js.js
+* .eslintignore
+* gulpfile.js
+
+Please see [this change set](https://github.com/acquia-pso/canary/pull/153/commits/47a4da4d0d010107063e9264a1cb8798ef9b3cf9) in Canary for specific line changes.
