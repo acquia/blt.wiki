@@ -1,6 +1,6 @@
-BLT 8.9.5+ is compatible with [Drupal 8.4](https://groups.drupal.org/node/517148). 
+BLT 8.9.6+ is compatible with [Drupal 8.4](https://groups.drupal.org/node/517148). 
 
-That is to say, BLT 8.9.5+ will permit you to install Drupal 8.4 and all of its dependencies (e.g., Drush 9, Lightning 2.2+, Symfony 3, etc.) and BLT's own code will continue to to execute correctly.
+That is to say, BLT 8.9.6+ will permit you to install Drupal 8.4 and all of its dependencies (e.g., Drush 9, Lightning 2.2+, Symfony 3, etc.) and BLT's own code will continue to to execute correctly.
 
 However, upgrading from Drupal 8.3 to 8.4 requires a number of manual update steps to make your application and custom theme compatible with the new version of core.  
 
@@ -21,7 +21,7 @@ Update dependencies to use latest versions of Drupal core and Lightning.
 
 Note **the example below uses alpha and dev versions of packages, as this is being written prior to the official release**.
 
-    composer require acquia/blt:8.9.x-dev acquia/lightning:^2.2.0-alpha1 drupal/core:8.4.x-dev --update-with-dependencies
+    composer require acquia/blt:^8.9.6 acquia/lightning:^2.2.0-alpha1 drupal/core:8.4.x-dev --update-with-dependencies
 
 Add [core patch](https://www.drupal.org/files/issues/2788777-91.patch) to [support configuration import from profiles](khttp://drupal.org/node/2788777) (this is manual, there is no command):
 
