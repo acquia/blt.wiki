@@ -31,6 +31,19 @@ Add [core patch](https://www.drupal.org/files/issues/2788777-91.patch) to [suppo
             }
          }
 
+Drush 9 removes the drush launcher, so this should be manually installed (otherwise Drush will no longer work on a per project basis (see https://github.com/drush-ops/drush-launcher). 
+
+OSX:
+```curl -OL https://github.com/drush-ops/drush-launcher/releases/download/0.4.2/drush.phar```
+
+Linux:
+```wget -O drush.phar https://github.com/drush-ops/drush-launcher/releases/download/0.4.2/drush.phar```
+
+Make downloaded file executable: 
+```chmod +x drush.phar```
+
+Move drush.phar to a location listed in your $PATH, rename to drush:
+```sudo mv drush.phar /usr/local/bin/drush```
 
 Execute database updates and export modified configuration to disk.
 
