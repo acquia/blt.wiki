@@ -35,7 +35,7 @@ Drush 9 removes the drush launcher, so this should be manually installed (otherw
 
 OSX:
 
-```curl -OL https://github.com/drush-ops/drush-launcher/releases/download/0.4.2/drush.phar```
+        curl -OL https://github.com/drush-ops/drush-launcher/releases/download/0.4.2/drush.phar
 
 Linux:
 
