@@ -85,7 +85,7 @@ Drupal 8.4 adds new JavaScript packages that are not compatible with previous ve
 
 `cd` into your custom theme directory and execute the following:
 
-    npm install --save-dev eslint-config-airbnb eslint-plugin-jsx-a11y@5.1.1 eslint-plugin-import@2.7.0 eslint-plugin-react@7.4.0 eslint@4.7.2 eslint-config-airbnb@15.1.0
+    npm install --save-dev eslint-config-airbnb@14.1.0 eslint-plugin-import@^2.2.0 eslint-plugin-react@6.10.3 eslint@3.19.0 eslint-plugin-jsx-a11y@4.0.0
 
 Next, you must modify a few scripts in your custom theme. The purpose of this is to avoid namespace collisions between the `gulp-eslint` and the `eslint` packages.  The following files must be modified:
 
