@@ -64,7 +64,9 @@ Modify BLTs project.yml, indicating that the `--config-dir` option should not be
 
     ./vendor/bin/yaml-cli update:value blt/project.yml setup.drupal.install.import-config false
 
-Re-install Drupal and re-export configuration, as the new version of core may export configuration differently.
+Warning: yaml-cli often writes the boolean false as a string ("false") in blt/project.yml. Confirm that it is listed correctly as a boolean!
+
+Re-install Drupal and re-export configuration, as the new version of core may export configuration differently. Warning: it is likely that Drupal's installation / configuration install process will be interrupted due to fatal errors. Export the configuration as instructed and try again.
     
     blt setup
     drush cr
