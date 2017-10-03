@@ -39,15 +39,15 @@ OSX:
 
 Linux:
 
-```wget -O drush.phar https://github.com/drush-ops/drush-launcher/releases/download/0.4.2/drush.phar```
+        wget -O drush.phar https://github.com/drush-ops/drush-launcher/releases/download/0.4.2/drush.phar
 
 Make downloaded file executable: 
 
-```chmod +x drush.phar```
+        chmod +x drush.phar
 
 Move drush.phar to a location listed in your $PATH, rename to drush:
 
-```sudo mv drush.phar /usr/local/bin/drush```
+        sudo mv drush.phar /usr/local/bin/drush
 
 
 Execute database updates and export modified configuration to disk.
