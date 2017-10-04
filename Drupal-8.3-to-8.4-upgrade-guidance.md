@@ -28,6 +28,8 @@ Note **the example below uses alpha and dev versions of packages, as this is bei
 
     composer require acquia/blt:^8.9.6 acquia/lightning:^2.2.0-alpha1 drupal/core:8.4.x-dev --update-with-dependencies
 
+Warning: these updates will also require updating Behat and the Drupal Extension to the most current versions to avoid Symfony collisions. 
+
 Add [core patch](https://www.drupal.org/files/issues/2788777-91.patch) to [support configuration import from profiles](khttp://drupal.org/node/2788777) (this is manual, there is no command):
 
         "patches": {
