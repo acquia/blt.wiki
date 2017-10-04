@@ -82,6 +82,10 @@ Modify BLTs project.yml, indicating that the `--config-dir` option should not be
 
 Warning: yaml-cli often writes the boolean false as a string ("false"). Confirm that it is listed correctly as a boolean in both the project.yml and [profile-name].info.yml files!
 
+If you are using features, part of features is incompatible with Drush 9. Update project.yml to work around:
+
+    cm.features.no-overrides = false
+
 Re-install Drupal and re-export configuration, as the new version of core may export configuration differently. Warning: it is likely that Drupal's installation / configuration install process will be interrupted due to fatal errors. Export the configuration as instructed and try again.
     
     blt setup
