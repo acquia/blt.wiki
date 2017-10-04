@@ -22,6 +22,15 @@ Update your root composer.json file to support Asset Packagist (if you have not 
     cd docroot/profiles/contrib/lightning
     composer run enable-asset-packagist
 
+OR
+
+Manually update your composer.json to include the asset repository
+
+    "asset-packagist": {
+            "type": "composer",
+            "url": "https://asset-packagist.org"
+        }
+
 Update dependencies to use latest versions of Drupal core and Lightning. 
 
 Note **the example below uses alpha and dev versions of packages, as this is being written prior to the official release**.
