@@ -17,6 +17,11 @@ Start with a fresh database either via `blt sync` or `blt setup`:
 
     blt setup
 
+Update your root composer.json file to support Asset Packagist (if you have not already upgraded to Lightning 2.1.8)
+
+    cd ./docroot/profiles/contrib/lightning
+    composer run enable-asset-packagist
+
 Update dependencies to use latest versions of Drupal core and Lightning. 
 
 Note **the example below uses alpha and dev versions of packages, as this is being written prior to the official release**.
