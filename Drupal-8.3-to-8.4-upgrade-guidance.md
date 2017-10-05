@@ -33,8 +33,6 @@ Manually update your composer.json to include the asset repository
 
 Update dependencies to use latest versions of Drupal core and Lightning. 
 
-Note **the example below uses alpha and dev versions of packages, as this is being written prior to the official release**.
-
     composer require acquia/blt:^8.9.7 acquia/lightning:^2.2.0 drupal/core:8.4.0 --update-with-dependencies
 
 Warning: these updates will also require updating Behat and the Drupal Extension to the most current versions to avoid Symfony collisions. 
