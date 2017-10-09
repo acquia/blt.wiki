@@ -6,12 +6,11 @@ However, upgrading from Drupal 8.3 to 8.4 requires a number of manual update ste
 
 There are three main reasons for this:
 * Drupal 8.4 requires new major versions of important packages like Symphony. This is incompatible with some contributed modules (e.g., entity_pilot).
-* Drupal 8.4 requires Drush 9 (technically [Drush 8 + Drupal 8.4 works but is unsupported](https://www.drupal.org/node/2874827)). Drush 9 itself is only in beta, deprecates many common commands, and [does not support importing configuration during installation](https://github.com/drush-ops/drush/issues/2953) (unless you're using the minimal profile). This creates a tricky situation.
+* <del>Drupal 8.4 requires Drush 9 (technically [Drush 8 + Drupal 8.4 works but is unsupported](https://www.drupal.org/node/2874827))</del>
+ **As of Drush 8.1.15, Drush 8 can be used with Drupal 8.4.** Drush 9 itself is only in beta, deprecates many common commands, and [does not support importing configuration during installation](https://github.com/drush-ops/drush/issues/2953) (unless you're using the minimal profile). This creates a tricky situation.
 * Drupal 8.4 introduces many changes to core's JavaScript packages. Notably, the new requirement for eslint is incompatible with [Cog](https://github.com/acquia-pso/cog)'s node JS dependencies. jQuery has also been updated from version 2 to version 3. This may break your theme.
 
-## Configuration import workaround
-
-Almost all BLT builds import configuration during site install. To make this continue working with Drush 9, you must make the following modifications to your application.
+# Instructions
 
 Start with a fresh database either via `blt sync` or `blt setup`:
 
@@ -31,19 +30,21 @@ Manually update your composer.json to include the asset repository
             "url": "https://asset-packagist.org"
         }
 
-Update dependencies to use latest versions of Drupal core and Lightning. 
+ 
 
-    composer require acquia/blt:^8.9.7 acquia/lightning:^2.2.0 drupal/core:8.4.0 --update-with-dependencies
+## Update dependencies
 
-Warning: these updates will also require updating Behat and the Drupal Extension to the most current versions to avoid Symfony collisions. 
+Update dependencies to use latest versions of Drupal core and Lightning. _Warning: these updates may also require updating Behat and the Drupal Extension to the most current versions to avoid Symfony collisions._
 
-Add [core patch](https://www.drupal.org/files/issues/2788777-91.patch) to [support configuration import from profiles](khttp://drupal.org/node/2788777) (this is manual, there is no command):
+It is recommended that you use Drush 8, but it is possible to use Drush 9.
 
-        "patches": {
-            "drupal/core": {
-                "Allow a profile to be installed from existing config": "https://www.drupal.org/files/issues/2788777-91.patch"
-            }
-         }
+### Drush 8 (recommended)
+
+    composer require acquia/blt:^8.9.7 acquia/lightning:^2.2.0 drupal/core:8.4.0 drush/drush:8.x-dev --update-with-dependencies
+
+### Drush 9 (beta)
+
+    composer require acquia/blt:^9.0.0-alpha1 acquia/lightning:^2.2.0 drupal/core:8.4.0 --update-with-dependencies
 
 Drush 9 removes the drush launcher, so this should be manually installed (otherwise Drush will no longer work on a per project basis (see https://github.com/drush-ops/drush-launcher). 
 
@@ -63,12 +64,15 @@ Move drush.phar to a location listed in your $PATH, rename to drush:
 
         sudo mv drush.phar /usr/local/bin/drush
 
+Almost all BLT builds import configuration during site install. To make this continue working with Drush 9, you must make the following modifications to your application.
 
-Execute database updates and export modified configuration to disk.
+Add [core patch](https://www.drupal.org/files/issues/2788777-91.patch) to [support configuration import from profiles](khttp://drupal.org/node/2788777) (this is manual, there is no command):
 
-    drush updb
-    drush pm-uninstall bartik
-    drush cex -y
+        "patches": {
+            "drupal/core": {
+                "Allow a profile to be installed from existing config": "https://www.drupal.org/files/issues/2788777-91.patch"
+            }
+         }
 
 Modify your custom profile's [profile-name].info.yml file, indicating that configuration should be imported during profile installation:
 
@@ -84,6 +88,14 @@ If you are using features, part of features is incompatible with Drush 9. Update
 
     cm.features.no-overrides: false
 
+### Database updates and config export
+
+Execute database updates and export modified configuration to disk.
+
+    drush updb
+    drush pm-uninstall bartik
+    drush cex -y
+
 Re-install Drupal and re-export configuration, as the new version of core may export configuration differently. Warning: it is likely that Drupal's installation / configuration install process will be interrupted due to fatal errors. Export the configuration as instructed and try again.
     
     blt setup
@@ -97,7 +109,7 @@ Commit your changes and test that everything works as expected.
     blt setup
     blt tests
 
-## Cog build process workaround
+# Cog build process workaround
 
 Drupal 8.4 adds new JavaScript packages that are not compatible with previous versions of Cog. If you're using a cog based theme, you must add new node dependencies to it and update some of your scripts to use those new dependencies.
 
