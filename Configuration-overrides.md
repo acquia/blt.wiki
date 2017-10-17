@@ -1,4 +1,5 @@
-This page describes the conditions that can lead to a common BLT error about overridden configuration, and how to resolve the error.
+This page describes the conditions that can lead to a common BLT error about overridden configuration, and how to resolve the error:
+> Configuration in the database does not match configuration on disk
 
 Whenever BLT imports configuration changes (typically as the final step of a `setup` or `sync:refresh` command), it also verifies that the configuration was imported cleanly and completely. It does this by immediately re-exporting configuration and checking for any changes. Ideally, following a configuration import, the active configuration in the database and stored configuration on disk will be sync, and a subsequent re-export will produce no changes.
 
