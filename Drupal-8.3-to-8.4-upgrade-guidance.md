@@ -40,7 +40,7 @@ It is recommended that you use Drush 8, but it is possible to use Drush 9.
 
 ### Drush 8 (recommended)
 
-    composer require acquia/blt:^8.9.7 acquia/lightning:^2.2.0 drupal/core:8.4.0 drush/drush:8.x-dev --update-with-dependencies
+    composer require acquia/blt:^8.9.7 acquia/lightning:^2.2.0 drupal/core:^8.4.0 drush/drush:^8.1.15 --update-with-dependencies
 
 ### Drush 9 (beta)
 
