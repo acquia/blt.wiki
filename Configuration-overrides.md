@@ -7,4 +7,9 @@ If active configuration and stored configuration is _not_ in sync, this generall
 
 In an emergency, you can temporarily disable this test by setting `cm.allow-overrides` to true in `blt/project.yml`. However, this should not be considered a permanent fix. In order to ensure site stability, you should fully understand how this error occurred and resolve the configuration conflict.
 
-Most often, this error occurs due to a core or contributed module update that caused configuration changes that were not captured via a subsequent configuration export. Note that this is a problem with your particular application's update process, and _not_ a problem with BLT. This problem, and a process for preventing it, is documented here: http://blt.readthedocs.io/en/latest/readme/configuration-management/#updating-core-and-contributed-modules
+Most often, this error occurs due to one of two reasons.
+
+First, this will happen if you have recently added a field to a content type, especially after you reinstall the site and try to import configuration related to the new field. This is due to a [Drupal core bug](https://www.drupal.org/node/2915036), and will typically manifest itself as overrides to entity view mode files:
+> core.entity_view_display.node.foo.teaser
+
+Second, this can be caused by updates to core or contributed modules that caused configuration changes that were not captured via a subsequent configuration export. Note that this is a problem with your particular application's update process, and _not_ a problem with BLT. This problem, and a process for preventing it, is documented here: http://blt.readthedocs.io/en/latest/readme/configuration-management/#updating-core-and-contributed-modules
