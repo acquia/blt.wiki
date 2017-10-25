@@ -7,7 +7,7 @@ However, upgrading from Drupal 8.3 to 8.4 requires a number of manual update ste
 There are three main reasons for this:
 * Drupal 8.4 requires new major versions of important packages like Symphony. This is incompatible with some contributed modules (e.g., entity_pilot).
 * <del>Drupal 8.4 requires Drush 9 (technically [Drush 8 + Drupal 8.4 works but is unsupported](https://www.drupal.org/node/2874827))</del>
- **As of Drush 8.1.15, Drush 8 can be used with Drupal 8.4.** Drush 9 itself is only in beta, deprecates many common commands, and [does not support importing configuration during installation](https://github.com/drush-ops/drush/issues/2953) (unless you're using the minimal profile). This creates a tricky situation.
+ **As of Drush 8.1.15, Drush 8 can be used with Drupal 8.4.** Drush 9 itself is only in beta, deprecates many common commands, and [does not support importing configuration during installation](https://github.com/drush-ops/drush/issues/2953) (unless you're using the minimal profile). This creates a tricky situation. See https://github.com/acquia/blt/wiki/Drush-9 for upgrade guidance for Drush 9.
 * Drupal 8.4 introduces many changes to core's JavaScript packages. Notably, the new requirement for eslint is incompatible with [Cog](https://github.com/acquia-pso/cog)'s node JS dependencies. jQuery has also been updated from version 2 to version 3. This may break your theme.
 
 # Instructions
@@ -64,29 +64,7 @@ Move drush.phar to a location listed in your $PATH, rename to drush:
 
         sudo mv drush.phar /usr/local/bin/drush
 
-Almost all BLT builds import configuration during site install. To make this continue working with Drush 9, you must make the following modifications to your application.
 
-Add [core patch](https://www.drupal.org/files/issues/2788777-91.patch) to [support configuration import from profiles](khttp://drupal.org/node/2788777) (this is manual, there is no command):
-
-        "patches": {
-            "drupal/core": {
-                "Allow a profile to be installed from existing config": "https://www.drupal.org/files/issues/2788777-91.patch"
-            }
-         }
-
-Modify your custom profile's [profile-name].info.yml file, indicating that configuration should be imported during profile installation:
-
-    ./vendor/bin/yaml-cli update:value docroot/profiles/custom/[profile-name]/[profile-name].info.yml config_install true
-
-Modify BLTs project.yml, indicating that the `--config-dir` option should not be used during `drush site-install`.
-
-    ./vendor/bin/yaml-cli update:value blt/project.yml setup.drupal.install.import-config false
-
-Warning: yaml-cli often writes the boolean false as a string ("false"). Confirm that it is listed correctly as a boolean in both the project.yml and [profile-name].info.yml files!
-
-If you are using features, part of features is incompatible with Drush 9. Update project.yml to work around:
-
-    cm.features.no-overrides: false
 
 ### Database updates and config export
 
