@@ -14,7 +14,7 @@ Most often, this error occurs due to one of two reasons.
 First, this will happen if you have recently added a field to a content type, especially after you reinstall the site and try to import configuration related to the new field. This is due to a [Drupal core bug](https://www.drupal.org/node/2915036), and will typically manifest itself as overrides to entity view mode files:
 > core.entity_view_display.node.foo.teaser
 
-A patch for that issue is now available, which you can apply to your own project until its merged into core and/or applied by BLT/Lightning.
+A patch for that issue is now available, which you can apply to your own project until it is merged into core and/or applied by BLT/Lightning.
 
 Second, this can be caused by updates to core or contributed modules that caused configuration changes that were not captured via a subsequent configuration export. Note that this is a problem with your particular application's update process, and _not_ a problem with BLT. This problem, and a process for preventing it, is documented here: http://blt.readthedocs.io/en/latest/readme/configuration-management/#updating-core-and-contributed-modules
 
