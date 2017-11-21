@@ -28,6 +28,8 @@ Add the following key to `blt/project.yml`, indicating that the `--config-dir` o
         install:
           import-config: false
 
+Finally, it's recommended to remove any explicit dependencies and default configuration from your custom install profile in order to prevent conflicts with site configuration stored in `config/default`.
+
 If you are using features, part of features is incompatible with Drush 9. Update project.yml to work around:
 
     cm.features.no-overrides: false
