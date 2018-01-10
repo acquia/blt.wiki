@@ -33,3 +33,10 @@ Finally, it's recommended to remove any explicit dependencies, default configura
 If you are using features, part of features is incompatible with Drush 9. Update project.yml to work around:
 
     cm.features.no-overrides: false
+
+## Drush Launcher and global vs local binaries
+Drush 9 should no longer be installed as a global package (i.e. available from the command line even outside of a Drupal project context). Every Drupal project should depend on its own local version of Drush. BLT already includes a dependency on Drush, there's no need to add it to your own composer.json.
+
+In order to call Drush from the command line, you should install the Drush Launcher, a shim that allows you to call a project-local Drush version while in a Drupal project directory. See the [Drush installation instructions](http://docs.drush.org/en/master/install/).
+
+Note that if you have a globally installed version of Drush (especially Drush 8), this may interfere with your ability to use Drush 9 on individual projects.
