@@ -2,7 +2,6 @@ BLT 9.1.x does not yet have a stable release. However, this page captures all of
 
 To upgrade, use Composer to update BLT: 
 
-@todo automate the following commands:
 ```
 composer self-update
 composer require acquia/blt:^9.0.0 --no-update && composer update acquia/blt --with-all-dependencies
