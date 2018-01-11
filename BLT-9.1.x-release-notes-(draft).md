@@ -1,6 +1,12 @@
 BLT 9.1.x does not yet have a stable release. However, this page captures all of the significant user-facing changes to date and any necessary upgrade steps.
 
-To upgrade, use Composer to update BLT: `composer require acquia/blt:^9.1.0 --no-update && composer update`
+To upgrade, use Composer to update BLT: `composer self-update && composer require acquia/blt:^9.0.0 --update-with-all-dependencies`
+
+```
+blt setup:settings
+mv drush/site-aliases/aliases.drushrc.php drush/site-aliases/legacy.aliases.drushrc.php
+./vendor/bin/drush site:alias-convert $(pwd)/drush/site-aliases --sources=$(pwd)/drush/site-aliases
+```
 
 The following significant changes have been made in BLT 9.1.x and should be manually reviewed.
 
