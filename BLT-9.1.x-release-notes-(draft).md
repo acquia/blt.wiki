@@ -5,15 +5,7 @@ To upgrade, use Composer to update BLT:
 @todo automate the following commands:
 ```
 composer self-update
-composer require acquia/blt:^9.0.0 --update-with-all-dependencies
-blt setup:settings
-mv drush/site-aliases/aliases.drushrc.php drush/site-aliases/legacy.aliases.drushrc.php
-./vendor/bin/drush site:alias-convert $(pwd)/drush/site --sources=$(pwd)/drush/site-aliases
-rm drush/site-aliases/legacy.aliases.drushrc.php
-rmdir drush/site-aliases
-drush sa --local
-rm docroot/sites/default/local.drushrc.php
-rm drush/drushrc.php
+composer require acquia/blt:^9.0.0 --no-update && composer update acquia/blt --with-all-dependencies
 ```
 
 The following significant changes have been made in BLT 9.1.x and should be manually reviewed.
