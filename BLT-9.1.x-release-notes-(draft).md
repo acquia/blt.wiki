@@ -29,9 +29,14 @@ blt ci:pipelines:init
 ```
 
 ## Drush versions
-BLT 9.1.x requires Drush 9. If you are upgrading from BLT 8.9.x (which required Drush 8), BLT will automatically update the package-local version of Drush. However, this may require changes to your workflow and third-party integrations.
 
-This page contains advice on using Drush 9: https://github.com/acquia/blt/wiki/Drush-9
+BLT 9.1.x requires Drush 9. If you are upgrading from BLT 8.9.x (which required Drush 8), BLT will automatically update the package-local version of Drush. 
+
+BLT will update your drush aliases in `drush/site-aliases` to Drush 9 compatible aliases. You may also use the new `blt generate:aliases:acquia` command to automatically generate Drush 9 aliases for your Acquia Cloud application.
+
+
+However, this may require changes to your workflow and third-party integrations. See [advice on using Drush 9](https://github.com/acquia/blt/wiki/Drush-9).
+
 
 ## Drupal Settings Includes
 
@@ -54,10 +59,6 @@ BLT now supports a multisite configuration split.
 ### ACSF
 
 All default ACSF hooks have been updated in accordance with new best practices. 
-
-## Drush aliases
-
-During the update process, BLT will update your drush aliases in `drush/site-aliases` to Drush 9 compatible aliases. It also now includes a `blt generate:aliases:acquia` command that will create project-specific aliases for you.
 
 ## BLT Environment config
 
