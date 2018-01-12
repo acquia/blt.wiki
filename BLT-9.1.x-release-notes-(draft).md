@@ -23,7 +23,10 @@ BLT now configures Pipelines to use PHP 7.1 by default, and also works with CDEs
 
 You may now also define ci-only BLT configuration in `blt/ci.yml`.
 
-Consider recreating your acquia-pipelines.yml file to take advantage of these features: `blt ci:pipelines:init`
+Consider recreating your acquia-pipelines.yml file to take advantage of these features: 
+```
+blt ci:pipelines:init
+```
 
 ## Drush versions
 BLT 9.1.x requires Drush 9. If you are upgrading from BLT 8.9.x (which required Drush 8), BLT will automatically update the package-local version of Drush. However, this may require changes to your workflow and third-party integrations.
