@@ -15,7 +15,9 @@ BLT now supports generating a DrupalVM instance using either the default geerlin
 Consider recreating your VM to take advantage of these features: `blt vm:nuke && blt vm`
 
 ## Acquia Pipelines
-BLT now configures Pipelines to use PHP 7.1 by default, and also works with CDEs out of the box. Consider recreating your acquia-pipelines.yml file to take advantage of these features: `blt ci:pipelines:init`
+BLT now configures Pipelines to use PHP 7.1 by default, and also works with CDEs out of the box. Files and databases are automatically synced to CDEs upon creation. 
+
+Consider recreating your acquia-pipelines.yml file to take advantage of these features: `blt ci:pipelines:init`
 
 ## Drush versions
 BLT 9.1.x requires Drush 9. If you are upgrading from BLT 8.9.x (which required Drush 8), BLT will automatically update the package-local version of Drush. However, this may require changes to your workflow and third-party integrations.
