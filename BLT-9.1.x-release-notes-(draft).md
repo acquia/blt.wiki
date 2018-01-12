@@ -18,6 +18,8 @@ Consider recreating your VM to take advantage of these features: `blt vm:nuke &&
 ## Acquia Pipelines
 BLT now configures Pipelines to use PHP 7.1 by default, and also works with CDEs out of the box. Files and databases are automatically synced to CDEs upon creation. 
 
+You may now also define ci-only BLT configuration in `blt/ci.yml`.
+
 Consider recreating your acquia-pipelines.yml file to take advantage of these features: `blt ci:pipelines:init`
 
 ## Drush versions
