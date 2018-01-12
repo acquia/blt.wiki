@@ -13,7 +13,10 @@ The following significant changes have been made in BLT 9.1.x and should be manu
 
 BLT now supports generating a DrupalVM instance using either the default `geerlingguy/ubuntu1604` base box or the somewhat newer and faster `beet/box`. It also provisions PHP 7.1 and Node 9 by default.
 
-Consider recreating your VM to take advantage of these features: `blt vm:nuke && blt vm`
+Consider recreating your VM to take advantage of these features: 
+```
+blt vm:nuke && blt vm
+```
 
 ## Acquia Pipelines
 BLT now configures Pipelines to use PHP 7.1 by default, and also works with CDEs out of the box. Files and databases are automatically synced to CDEs upon creation. 
