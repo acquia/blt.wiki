@@ -4,10 +4,10 @@ To upgrade, use Composer to update BLT:
 
 ```
 composer self-update
-composer require acquia/blt:^9.0.0 --no-update && composer update acquia/blt --with-all-dependencies
+composer require acquia/blt:^9.0.0-beta1 --no-update && composer update acquia/blt --with-all-dependencies
 ```
 
-The following significant changes have been made in BLT 9.1.x and should be manually reviewed.
+The following significant changes have been made in BLT 9.x and should be manually reviewed.
 
 ## Audit and renaming of all BLT commands
 
