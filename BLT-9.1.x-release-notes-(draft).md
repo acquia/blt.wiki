@@ -104,14 +104,13 @@ BLT 9 requires Drush 9. If you are upgrading from BLT 8.9.x (which required Drus
 
 BLT will update your drush aliases in `drush/site-aliases` to Drush 9 compatible aliases. You may also use the new `blt recipes:aliases:init:acquia` command to automatically generate Drush 9 aliases for your Acquia Cloud application.
 
-
 However, this may require changes to your workflow and third-party integrations. See [advice on using Drush 9](https://github.com/acquia/blt/wiki/Drush-9).
 
 ## Wizard
 
 After creating a new project, or simply running the new `blt wizard` command, BLT will provide you with a series of prompts to help configure your new project. You can also provide your answers to the prompts non-interactively by passing a recipe yml file: `blt wizard --recipe=my-recipe.yml`.
 
-
+![](https://github.com/acquia-pso/blt-blog/raw/master/images/blt-wizard.gif)
 
 ## DrupalVM
 
@@ -146,6 +145,8 @@ You may now define site-specific BLT configuration in a `docroot/sites/[site]/bl
 ### recipes:multisite:init
 
 A new `blt recipes:multisite:init` will create a new `docroot/sites/[site]` dir containing all suggested config files. It will also create a new drush alias in `drush/sites/[site].site.yml` and a new config directory for per-site config at `config/sites/[site]`.
+
+![](https://github.com/acquia-pso/blt-blog/raw/master/images/multisite-generate.gif)
 
 ### Drupal VM integration
 
