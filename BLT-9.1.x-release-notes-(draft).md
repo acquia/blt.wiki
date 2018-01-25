@@ -136,11 +136,19 @@ blt ci:pipelines:init
 
 BLT now includes [default memcache configuration for Acquia Cloud](https://github.com/acquia/blt/blob/9.1.x/settings/memcache.settings.php). 
 
-## Multisite support
+## Multisite & Site Factory (ACSF)
 
-### Site-specific config
+### Site-specific BLT config
 
 You may now define site-specific BLT configuration in a `docroot/sites/[site]/blt.yml` file. You may also define site-specific drush configuration in `docroot/sites/[site]/drush.yml`, and local-only per-site drush configuration in `docroot/sites/[site]/local.drush.yml`. 
+
+### Site-specific Config Splits
+
+You may now define site-specific Drupal configuration via a [multisite configuration split](http://blt.readthedocs.io/en/9.x/readme/config-split/#multisite-split). Site specific config should be stored in `config/sites/[site]`.
+
+### ACSF
+
+All default ACSF hooks have been updated in accordance with new best practices. 
 
 ### recipes:multisite:init
 
@@ -151,14 +159,6 @@ A new `blt recipes:multisite:init` will create a new `docroot/sites/[site]` dir 
 ### Drupal VM integration
 
 If you use the new `blt recipes:multisite:init` command to create a multisite, your Drupal VM configuration will be automatically updated with a new virtual host entry for that multisite.
-
-### Config Splits
-
-BLT now supports a [multisite configuration split](http://blt.readthedocs.io/en/9.x/readme/config-split/#multisite-split). Site specific config should be stored in `config/sites/[site]`.
-
-### ACSF
-
-All default ACSF hooks have been updated in accordance with new best practices. 
 
 ## BLT Environment config
 
