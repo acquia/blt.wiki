@@ -107,6 +107,12 @@ BLT will update your drush aliases in `drush/site-aliases` to Drush 9 compatible
 
 However, this may require changes to your workflow and third-party integrations. See [advice on using Drush 9](https://github.com/acquia/blt/wiki/Drush-9).
 
+## Wizard
+
+After creating a new project, or simply running the new `blt wizard` command, BLT will provide you with a series of prompts to help configure your new project. You can also provide your answers to the prompts non-interactively by passing a recipe yml file: `blt wizard --recipe=my-recipe.yml`.
+
+
+
 ## DrupalVM
 
 BLT now supports generating a DrupalVM instance using either the default `geerlingguy/ubuntu1604` base box or the somewhat newer and faster `beet/box`. It also provisions PHP 7.1 and Node 9 by default.
