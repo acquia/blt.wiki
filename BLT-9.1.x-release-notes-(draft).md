@@ -141,6 +141,10 @@ You may now define site-specific BLT configuration in a `docroot/sites/[site]/bl
 
 A new `blt recipes:multisite:init` will create a new `docroot/sites/[site]` dir containing all suggested config files. It will also create a new drush alias in `drush/sites/[site].site.yml` and a new config directory for per-site config at `config/sites/[site]`.
 
+### Drupal VM integration
+
+If you use the new `blt recipes:multisite:init` command to create a multisite, your Drupal VM configuration will be automatically updated with a new virtual host entry for that multisite.
+
 ### Config Splits
 
 BLT now supports a [multisite configuration split](http://blt.readthedocs.io/en/9.x/readme/config-split/#multisite-split). Site specific config should be stored in `config/sites/[site]`.
