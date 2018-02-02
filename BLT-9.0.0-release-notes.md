@@ -7,6 +7,8 @@ composer self-update
 composer require acquia/blt:^9.0.0-beta2 --no-update && composer update acquia/blt --with-all-dependencies
 ```
 
+Read the [Upgrading from Drush 8 to Drush 9](https://github.com/acquia/blt/wiki/Upgrading-from-Drush-8-to-Drush-9) instructions, particularly if you are not using a recent version of Lightning.
+
 The following significant changes have been made in BLT 9.x and should be manually reviewed.
 
 ## Audit and renaming of all BLT commands
