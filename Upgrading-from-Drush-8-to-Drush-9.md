@@ -8,6 +8,8 @@ If you are using BLT's suggested convention of storing aliases in `drush/site-al
 
 ## Installing site from existing configuration
 
+Heads up: the method described below is being deprecated. You can still use it for now, but it will stop working eventually. For an alternative and summary of the issue, see https://lightning.acquia.com/blog/using-configuration-installer-lightning
+
 Almost all BLT builds import configuration during site install. To make this continue working with Drush 9, you must do one of the following:
 
 1. Use the most recent version of Lightning, or ...
