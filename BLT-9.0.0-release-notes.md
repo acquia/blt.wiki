@@ -168,3 +168,7 @@ BLT now supports environment-specific config. `blt [command] --environment=[env-
 
 This is done by default on Travis CI and Acquia Pipelines, which load `blt/ci.blt.yml.`
 
+## File overrides
+
+Some project-specific files have been updated and will be automatically updated to the stock BLT version. If you have updated these files, you may have to merge your changes with those provided by BLT:
+- .gitignore
