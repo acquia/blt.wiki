@@ -168,6 +168,8 @@ BLT now supports environment-specific config. `blt [command] --environment=[env-
 
 This is done by default on Travis CI and Acquia Pipelines, which load `blt/ci.blt.yml.`
 
+If you use Config Split, BLT will also automatically activate the corresponding environmental Config Split. This behavior is identical to BLT 8.9.x, but the recommended location of environment splits has changed to `config/envs`.
+
 ## File overrides
 
 Some project-specific files have been updated and will be automatically updated to the stock BLT version. If you have updated these files, you may have to merge your changes with those provided by BLT:
