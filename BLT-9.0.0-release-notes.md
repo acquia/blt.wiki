@@ -104,7 +104,9 @@ Available commands:
 
 BLT 9 requires Drush 9. If you are upgrading from BLT 8.9.x (which required Drush 8), BLT will automatically update the package-local version of Drush. 
 
-BLT will update your drush aliases in `drush/site-aliases` to Drush 9 compatible aliases. You may also use the new `blt recipes:aliases:init:acquia` command to automatically generate Drush 9 aliases for your Acquia Cloud application.
+BLT will update your drush aliases in `drush/site-aliases` to Drush 9 compatible aliases. This is done via the `drush site:alias-convert` command. Please verify that Drush has converted your aliases correctly. It may be necessary to tweak the aliases manually.
+
+You may also use the new `blt recipes:aliases:init:acquia` command to automatically generate Drush 9 aliases for your Acquia Cloud application.
 
 However, this may require changes to your workflow and third-party integrations. See [advice on using Drush 9](https://github.com/acquia/blt/wiki/Drush-9).
 
