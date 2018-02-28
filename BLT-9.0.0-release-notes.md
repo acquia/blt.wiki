@@ -4,7 +4,8 @@ To upgrade, use Composer to update BLT:
 
 ```
 composer self-update
-composer require acquia/blt:^9.0.0-beta2 --no-update && composer update acquia/blt --with-all-dependencies
+rm -rf vendor
+composer require acquia/blt:^9.0.0-beta3 --no-update && composer update acquia/blt --with-all-dependencies
 ```
 
 Read the [Upgrading from Drush 8 to Drush 9](https://github.com/acquia/blt/wiki/Upgrading-from-Drush-8-to-Drush-9) instructions, particularly if you are not using a recent version of Lightning.
