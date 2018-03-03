@@ -1,4 +1,4 @@
-BLT 9.1.x does not yet have a stable release. However, this page captures all of the significant user-facing changes to date and any necessary upgrade steps.
+BLT 9.0.x does not yet have a stable release. However, this page captures all of the significant user-facing changes to date and any necessary upgrade steps.
 
 To upgrade, use Composer to update BLT: 
 
