@@ -101,6 +101,10 @@ Available commands:
   tests:yaml:lint:files                [tylf] Executes YAML validator against files, if in validate.yaml.filesets.
 ```
 
+## PHP
+
+BLT 9 requires a minimum version of PHP 7.0.
+
 ## Drush
 
 BLT 9 requires Drush 9. If you are upgrading from BLT 8.9.x (which required Drush 8), BLT will automatically update the package-local version of Drush. 
@@ -119,9 +123,11 @@ After creating a new project, or simply running the new `blt wizard` command, BL
 
 ## DrupalVM
 
-BLT now supports generating a DrupalVM instance using either the default `geerlingguy/ubuntu1604` base box or the somewhat newer and faster `beet/box`. It also provisions PHP 7.1 and Node 9 by default.
+* BLT now supports generating a DrupalVM instance using either the default `geerlingguy/ubuntu1604` base box or the somewhat newer and faster `beet/box`. 
+* BLT now provisions Drupal VM with PHP 7.1 and Node 9 by default.
+* All BLT commands must now be run inside the VM. BLT will no longer proxy `blt` commands into the VM using Drush aliases or `vagrant ssh`.
 
-Consider recreating your VM to take advantage of these features: 
+C your VM to take advantage of these features: 
 ```
 blt recipes:drupalvm:destroy && blt recipes:drupalvm:init
 ```
