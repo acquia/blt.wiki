@@ -25,8 +25,9 @@ Available commands:
   status                               Gets BLT status.
   tests                                [ta|test|tests:all] Runs all tests, including Behat, PHPUnit, and security updates check.
   wizard                               Wizard for setting initial configuration.
-
  artifact
+  artifact:ac-hooks:post-code-deploy   Execute updates against an artifact hosted in AC Cloud.
+  artifact:ac-hooks:post-code-update   Execute updates against an artifact hosted in AC Cloud.
   artifact:build                       [ab|deploy:build] Builds deployment artifact.
   artifact:build:simplesamlphp-config  [absc] Copies custom config files to SimpleSamlPHP in deploy artifact.
   artifact:deploy                      [ad|deploy] Builds separate artifact and pushes to git.remotes defined blt.yml.
@@ -47,13 +48,13 @@ Available commands:
   drupal:hash-salt:init                [dhsi|setup:hash-salt] Writes a hash salt to ${repo.root}/salt.txt if one does not exist.
   drupal:install                       [di|setup:drupal:install] Installs Drupal and sets correct file/directory permissions.
   drupal:sql:import                    [dsi] Imports a .sql file into the Drupal database.
-  drupal:sync                          [ds|sync] Synchronize local env from remote (remote --> local).
   drupal:sync:all-sites                [dsa|sync:all] Synchronize each multisite.
-  drupal:sync:db                       [dsb|sync:db] Copies remote db to local db for default site.
   drupal:sync:db:all-sites             [dsba|sync:all:db] Iteratively copies remote db to local db for each multisite.
+  drupal:sync:default:db               [dsb|drupal:sync:db|sync:db] Copies remote db to local db for default site.
+  drupal:sync:default:site             [ds|drupal:sync:default|sync|sync:refresh] Synchronize local env from remote (remote --> local).
   drupal:sync:files                    [dsf|sync:files] Copies remote files to local machine.
   drupal:toggle:modules                [dtm|toggle|setup:toggle-modules] Enables and uninstalls specified modules.
-  drupal:update                        [setup:update|du] Update current database to reflect the state of the Drupal file system.
+  drupal:update                        [du|setup:update] Update current database to reflect the state of the Drupal file system.
  recipes
   recipes:acsf:init:all                [acsf|acsf:init] Initializes ACSF support for project.
   recipes:acsf:init:drush              [raid|acsf:init:drush] Refreshes the ACSF settings and hook files.
