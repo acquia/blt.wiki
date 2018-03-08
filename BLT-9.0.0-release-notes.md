@@ -1,11 +1,9 @@
-BLT 9.0.x does not yet have a stable release. However, this page captures all of the significant user-facing changes to date and any necessary upgrade steps.
-
 To upgrade, use Composer to update BLT: 
 
 ```
 composer self-update
 rm -rf vendor
-composer require acquia/blt:^9.0.0-beta3 --no-update && composer update acquia/blt --with-all-dependencies
+composer require acquia/blt:^9.0.0 --no-update && composer update acquia/blt --with-all-dependencies
 ```
 
 Read the [Upgrading from Drush 8 to Drush 9](https://github.com/acquia/blt/wiki/Upgrading-from-Drush-8-to-Drush-9) instructions, particularly if you are not using a recent version of Lightning.
@@ -123,11 +121,11 @@ After creating a new project, or simply running the new `blt wizard` command, BL
 
 ## DrupalVM
 
+* All BLT commands must now be run inside the VM. BLT will no longer proxy `blt` commands into the VM using Drush aliases or `vagrant ssh`.
 * BLT now supports generating a DrupalVM instance using either the default `geerlingguy/ubuntu1604` base box or the somewhat newer and faster `beet/box`. 
 * BLT now provisions Drupal VM with PHP 7.1 and Node 9 by default.
-* All BLT commands must now be run inside the VM. BLT will no longer proxy `blt` commands into the VM using Drush aliases or `vagrant ssh`.
 
-C your VM to take advantage of these features: 
+Re-create your VM to take advantage of these features: 
 ```
 blt recipes:drupalvm:destroy && blt recipes:drupalvm:init
 ```
