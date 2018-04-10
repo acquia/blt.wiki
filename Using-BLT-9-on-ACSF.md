@@ -3,14 +3,14 @@ This page outlines how to deploy projects based on BLT 9 to ACSF. Note that this
 ## Motivation
 Because BLT 9 requires Drush 9, some additional configuration is necessary for it to run on ACSF. See https://docs.acquia.com/site-factory/known-issues
 
-Attempting to deploy BLT 9 projects without the changes listed below will result in failed deploys due to errors such as "Command acsf-init-verify is not defined": https://github.com/acquia/blt/issues/2708
+Attempting to deploy BLT 9 projects without the changes listed below will result in failed deploys due to errors such as "Command acsf-init-verify is not defined" (see https://github.com/acquia/blt/issues/2708
 
-This is due to the fact that ACSF attempts to invoke Drush commands provided by its own Drupal module (such as acsf-init-verify). This module is only compatible with Drush 8. When ACSF attempts to run these commands, Drush redispatches to the project version of Drush (Drush 9), which cannot find the commands. This redispatching cannot be easily prevented: https://github.com/drush-ops/drush/issues/3500
+This is due to the fact that ACSF attempts to invoke Drush commands provided by its own Drupal module (such as acsf-init-verify), which are only compatible with Drush 8. Drush redispatches these calls to the project version of Drush (Drush 9), which cannot find the commands. This redispatching cannot be easily prevented (see https://github.com/drush-ops/drush/issues/3500) except by completely removing the project version of Drush as described below.
 
 ## Deploying to ACSF
 Currently, you can work around this by making some changes to your project and ACSF environment. However, this still does not allow configuration imports and database updates to happen automatically on code deploys and updates. Such a workaround should be possible, but hasn't yet been documented. See also https://github.com/acquia/blt/issues/2725
 
-The detailed steps to deploy code to ACSF with BLT 9 are described here.
+Take the following steps to deploy to ACSF with BLT 9.
 
 ### Remove Drush binary from the build artifact
 If the Drush 9 binary is present in your build artifact, ACSF's global version of Drush will redispatch to the local version and cause errors. The only way to prevent this is to remove the local version of Drush in the traditional Composer vendor directory.
@@ -26,7 +26,7 @@ command-hooks:
 
 Note that the build directory in this example is hardcoded to support Acquia Pipelines. If you are building deploy artifacts in another environment, you'll likely need to change this path. See https://github.com/acquia/blt/issues/2722
 
-### Adding back Drush 9 using composer-bin-plugin
+### Add back Drush 9 using composer-bin-plugin
 
 Now that you've removed the local Drush 9 library, ACSF Drush will stop redispatching and causing errors about missing commands. However, you still need _some_ local version of Drush 9 in order to run BLT commands, which only work with Drush 9.
 
