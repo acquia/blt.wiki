@@ -47,3 +47,35 @@ Now edit composer.json and add the following:
   "post-install-cmd": ["@composer bin all install --ansi"]
 }
 ```
+
+Now create a `vendor-bin` directory in your repo root. Within this, create `drush-8` and `drush-9` directories.
+
+In `drush-8`, add a `composer.json` file with the following contents:
+```json
+{
+    "require": {
+        "drush/drush": "8.1.16"
+    }
+}
+```
+
+In `drush-9`, add a `composer.json` file with the following contents:
+```json
+{
+    "require": {
+        "drush/drush": "^9.2",
+        "theofidry/composer-inheritance-plugin": "^1.0"
+    }
+}
+```
+
+Finally, commit all of this to your repo.
+
+### Configure ACSF to call Drush correctly
+Now that you have the separate versions of Drush 8 and 9 in your codebase, you have to configure ACSF to call them. This can be done by modifying ACSF's bash profile. This is easiest to do with a script. Add this script to your codebase and run it on each of your ACSF servers: https://pastebin.com/DpqBgZnZ
+
+### Remove Cloud Hooks
+If you've added any Cloud hooks such as post-code-deploy or post-code-update, be sure to remove these. They will cause deploys and site stagings to fail. See https://github.com/acquia/blt/issues/2723
+
+## Next steps
+We are currently trying to implement a workaround that would at least allow config imports / db updates to run whenever you deploy code via the ACSF UI. This would be done by hooking into the db-update factory hook. If this works, it should be fairly straightforward to extend this to running a post-code-update hook as well.
