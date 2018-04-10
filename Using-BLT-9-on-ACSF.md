@@ -75,8 +75,14 @@ In `drush-9`, add a `composer.json` file with the following contents:
 
 Finally, commit all of this to your repo.
 
+## Troubleshooting
+
+The above steps should be sufficient to deploy code to ACSF. If you are still having trouble, consider the following tips.
+
 ### Configure ACSF to call Drush correctly
-Now that you have the separate versions of Drush 8 and 9 in your codebase, you have to configure ACSF to call them. This can be done by modifying ACSF's bash profile. This is easiest to do with a script. Add this script to your codebase and run it on each of your ACSF servers: https://pastebin.com/DpqBgZnZ
+ACSF normally calls global versions of Drush that are pre-installed on the servers. These can redispatch to local versions as necessary.
+
+In some situations, you may want to force ACSF to directly call your project-local versions of Drush. This can be done by modifying ACSF's bash profile. This is easiest to do by running a script such as this on each of your servers: https://pastebin.com/DpqBgZnZ
 
 ### Remove Cloud Hooks
 If you've added any Cloud hooks such as post-code-deploy or post-code-update, be sure to remove these. They will cause deploys and site stagings to fail. See https://github.com/acquia/blt/issues/2723
