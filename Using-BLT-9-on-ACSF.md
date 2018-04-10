@@ -1,7 +1,7 @@
 This page outlines how to deploy projects based on BLT 9 to ACSF. Note that this page is a community-supported effort. The methods listed here are not officially supported by Acquia.
 
 ## Motivation
-BLT 9 only supports Drush 9 and Drupal 8.5+, whereas ACSF only supports Drush 8 and Drupal 8.3.
+BLT 9 only supports Drush 9 and Drupal 8.5+.
 
 Attempting to deploy BLT 9 projects without the changes listed below will result in failed deploys due to errors such as "Command acsf-init-verify is not defined": https://github.com/acquia/blt/issues/2708
 
