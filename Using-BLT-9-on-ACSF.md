@@ -79,6 +79,10 @@ Finally, commit all of this to your repo.
 
 The above steps should be sufficient to deploy code to ACSF. If you are still having trouble, consider the following tips.
 
+### Errors the first time you deploy
+
+If you followed all of the tips above and get errors when you deploy the new code for the first time, and the code currently deployed to ACSF has a project-local version of Drush 9, it's possible that ACSF is still calling your project's version of Drush _prior_ to deploying the new code, which causes the deployment to fail. You will need to remove the existing version of Drush from the codebase on the server prior to deploying your new code.
+
 ### Configure ACSF to call Drush correctly
 ACSF normally calls global versions of Drush that are pre-installed on the servers. These can redispatch to local versions as necessary.
 
