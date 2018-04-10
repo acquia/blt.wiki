@@ -78,6 +78,3 @@ Now that you have the separate versions of Drush 8 and 9 in your codebase, you h
 
 ### Remove Cloud Hooks
 If you've added any Cloud hooks such as post-code-deploy or post-code-update, be sure to remove these. They will cause deploys and site stagings to fail. See https://github.com/acquia/blt/issues/2723
-
-## Next steps
-We are currently trying to implement a workaround that would at least allow config imports / db updates to run whenever you deploy code via the ACSF UI. This would be done by hooking into the db-update factory hook. If this works, it should be fairly straightforward to extend this to running a post-code-update hook as well.
