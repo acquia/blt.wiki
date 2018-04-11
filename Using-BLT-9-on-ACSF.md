@@ -9,7 +9,7 @@ This is due to the fact that ACSF attempts to invoke Drush commands provided by 
 
 Note that this method still does not allow configuration imports and database updates to happen automatically on code deploys and updates. Such a workaround should be possible, but hasn't yet been documented. See also https://github.com/acquia/blt/issues/2725
 
-## Remove Drush binary from the build artifact
+## Fixing deploys by removing local Drush
 If the Drush 9 binary is present in your build artifact, ACSF's global version of Drush will redispatch to the local version and cause errors. The only way to prevent this is to remove the local version of Drush in the traditional Composer vendor directory.
 
 This can be done using BLT's command hooks. Add the following lines to `blt/blt.yml`:
@@ -23,7 +23,7 @@ command-hooks:
 
 Note that the build directory in this example is hardcoded to support Acquia Pipelines. If you are building deploy artifacts in another environment, you'll likely need to change this path. See https://github.com/acquia/blt/issues/2722
 
-## Troubleshooting
+## Additional Troubleshooting
 
 The above steps should be sufficient to deploy code to ACSF. If you are still having trouble, consider the following tips.
 
