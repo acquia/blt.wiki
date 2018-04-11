@@ -31,9 +31,11 @@ The above steps should be sufficient to deploy code to ACSF. If you are still ha
 
 If you followed all of the tips above and get errors when you deploy the new code for the first time, and the code currently deployed to ACSF has a project-local version of Drush 9, it's possible that ACSF is still calling your project's version of Drush _prior_ to deploying the new code, which causes the deployment to fail. You will need to remove the existing version of Drush from the codebase on the server prior to deploying your new code.
 
-### Add back Drush 9 using composer-bin-plugin
+### Maintaining local Drush versions using composer-bin-plugin
 
 Now that you've removed the local Drush 9 library, ACSF Drush will stop redispatching and causing errors about missing commands. However, you may still need _some_ local version of Drush 9 in order to run BLT commands, which only work with Drush 9.
+
+Additionally, you may want to use newer versions of Drush than what ACSF provides globally.
 
 The solution to this is to use Composer Bin Plugin to isolate these dependencies: https://github.com/bamarni/composer-bin-plugin
 
@@ -76,7 +78,7 @@ In `drush-9`, add a `composer.json` file with the following contents:
 }
 ```
 
-Finally, commit all of this to your repo.
+Finally, commit all of this to your repo. Then follow the steps below for adding server aliases if you need ACSF to call the new Drush versions.
 
 ### Configure ACSF to call Drush correctly
 ACSF normally calls global versions of Drush that are pre-installed on the servers. These can redispatch to local versions as necessary.
