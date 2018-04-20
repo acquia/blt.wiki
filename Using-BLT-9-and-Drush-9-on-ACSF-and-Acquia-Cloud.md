@@ -1,4 +1,4 @@
-This page outlines how to deploy projects based on BLT 9 to ACSF. Note that this page is a community-supported effort. The methods listed here are not officially supported by Acquia.
+This page outlines how to deploy projects based on BLT 9 to Acquia Cloud with specific instructions for deploying to Acquia Cloud Site Factory. Note that this page is a community-supported effort and the method listed here are not officially supported by Acquia.
 
 ## Motivation
 Because BLT 9 requires Drush 9, some additional configuration is necessary for it to run on ACSF. See https://docs.acquia.com/site-factory/known-issues
