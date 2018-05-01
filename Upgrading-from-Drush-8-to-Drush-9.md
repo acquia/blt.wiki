@@ -41,3 +41,9 @@ Drush 9 should no longer be installed as a global package (i.e. available from t
 In order to call Drush from the command line, you should install the Drush Launcher, a shim that allows you to call a project-local Drush version while in a Drupal project directory. See the [Drush installation instructions](http://docs.drush.org/en/master/install/).
 
 Note that if you have a globally installed version of Drush (especially Drush 8), this may interfere with your ability to use Drush 9 on individual projects.
+
+## Converting Custom Code
+
+Do not overlook the fact that any custom project modules that have been written that use custom Drush commands must also be converted. A useful guide for this process can be found here: https://weitzman.github.io/blog/port-to-drush9. 
+
+Warning: migrating to Drush 9 will convert your drush.inc files into src/Command classes, which will cause BLT to validate these files during blt validate. It is likely that you will need to refactor your code to be better compliant with PHP standards during this process (e.g. dependency injection, comment length, etc).
