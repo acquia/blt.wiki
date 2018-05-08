@@ -70,7 +70,7 @@ Warning: this includes site cron and backup scripts!
 
 An example job is:
 ```
-/usr/local/bin/drush9 --uri=http://[site-uri] --root=/var/www/html/[AH_SITE_NAME].[AH_SITE_ENV]/docroot -dv cron &>> /var/log/sites/${AH_SITE_NAME}/logs/$(hostname -s)/drush-cron.log
+/usr/local/bin/drush9 --uri=http://[site-uri] --root=/var/www/html/[AH_SITE_NAME].[AH_SITE_ENV]/docroot -dv cron &>> /var/log/sites/[AH_SITE_NAME]/logs/[hostname] -s)/drush-cron.log
 ```
 
 Make sure to replace the tokens [] with the actual values from your subscription! 
