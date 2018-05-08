@@ -5,9 +5,8 @@ Drush 9 brings many breaking changes to common workflows. BLT version 9.0.x and 
 * [Installing site from existing configuration](#installing-site-from-existing-configuration)
 * [Drush Launcher and global vs local binaries](#drush-launcher-and-global-vs-local-binaries)
 * [Converting Custom Code](#converting-custom-code)
-* [Updating Cloud Hooks]()
-* [Updating Cron Jobs]()
-* [Updating VM]()
+* [Updating Cloud Hooks](#updating-cloud-hooks)
+* [Updating Cron Jobs](#updating-cron-jobs)
 
 ## Aliases
 
