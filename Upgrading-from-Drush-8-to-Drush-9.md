@@ -1,5 +1,14 @@
 Drush 9 brings many breaking changes to common workflows. BLT version 9.0.x and above aim to be fully compatible with Drush 9. However, some manual updates to your codebase may be required.
 
+# Table of Contents
+* [Aliases](#aliases)
+* [Installing site from existing configuration](#installing-site-from-existing-configuration)
+* [Drush Launcher and global vs local binaries](#drush-launcher-and-global-vs-local-binaries)
+* [Converting Custom Code](#converting-custom-code)
+* [Updating Cloud Hooks]()
+* [Updating Cron Jobs]()
+* [Updating VM]()
+
 ## Aliases
 
 Drush 9 uses a new format for site alias files. You will need to convert your existing `.aliases.drushrc.php` files to the new `.aliases.yml` format.
@@ -47,3 +56,22 @@ Note that if you have a globally installed version of Drush (especially Drush 8)
 Do not overlook the fact that any custom project modules that have been written that use custom Drush commands must also be converted. A useful guide for this process can be found here: https://weitzman.github.io/blog/port-to-drush9. 
 
 Warning: migrating to Drush 9 will convert your drush.inc files into src/Command classes, which will cause BLT to validate these files during blt validate. It is likely that you will need to refactor your code to be better compliant with PHP standards during this process (e.g. dependency injection, comment length, etc).
+
+## Updating Cloud Hooks
+BLT 9 has updated the paradigm for cloud hooks that interact with the Acquia Cloud. To generate new cloud hooks, follow these steps:
+
+1. remove existing hooks
+2. run ```blt recipes:cloud-hooks:init```
+3. commit updated hooks
+
+## Updating Cron Jobs
+If you are running cron jobs with the Acquia Cloud that require Drush, the jobs must be updated to operate with the drush9 bin.
+
+Warning: this includes site cron and backup scripts!
+
+An example job is:
+```
+/usr/local/bin/drush9 --uri=http://[site-uri] --root=/var/www/html/[AH_SITE_NAME].[AH_SITE_ENV]/docroot -dv cron &>> /var/log/sites/${AH_SITE_NAME}/logs/$(hostname -s)/drush-cron.log
+```
+
+Make sure to replace the tokens [] with the actual values from your subscription! 
