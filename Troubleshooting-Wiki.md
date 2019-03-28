@@ -1,3 +1,9 @@
+## This wiki page is deprecated
+
+It will be removed in the near future. Please add additional issues to the FAQ file in the standard BLT documentation.
+
+## Original content
+
 BLT provides automation commands that wrap other tools. This can greatly speed and simplify development.
 
 However, there is a cost to automation. Debugging is more complex when the underlying issue is obscured by a layer of automation. 
