@@ -1,1 +1,1 @@
-Welcome to the BLT wiki!
+This wiki is being deprecated. Content is being moved into Acquia documentation and/or the BLT docs directory. Any new content should go to one of those places, not the wiki.
