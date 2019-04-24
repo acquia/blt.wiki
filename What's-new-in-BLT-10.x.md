@@ -16,10 +16,14 @@ BLT 9.2.x allowed projects to define custom commands and override existing comma
 
 BLT 10.x now allows users to package these commands as plugins and distribute them as Composer packages. These can be used to provide new functionality or override existing functionality. The long-term goal is to have a broader array of community-supported BLT features (such as specific CI system integrations) as plugins, while Acquia maintains the core BLT product.
 
-## Improved multisite and ACSF support
+## Improved multisite, ACSF, and testing support
 
-Although many multisite and ACSF enhancements have been backported to 9.2.x as well, a few BC-breaking changes will only exist in 10.x.
+Although many multisite and ACSF enhancements have been backported to 9.2.x as well, a few BC-breaking changes will only exist in 10.x. These may be especially useful for projects doing multisite automated testing.
 
 ## Drupal tests
 
 You can now run Drupal tests as part of BLT's test suite out of the box.
+
+## ORCA integration (tentative)
+
+We hope to integrate with https://github.com/acquia/orca
