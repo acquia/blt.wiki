@@ -27,3 +27,7 @@ You can now run Drupal tests as part of BLT's test suite out of the box.
 ## ORCA integration (tentative)
 
 We hope to integrate with https://github.com/acquia/orca
+
+## Improve settings management
+
+The location and contents of settings files have been revamped to allow for easier and more consistent organization, especially on multisite setups and on Acquia hosting.
