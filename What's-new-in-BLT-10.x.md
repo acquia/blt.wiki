@@ -1,6 +1,6 @@
 BLT 10.x brings a few major architectural changes from 9.2.x, as well as a large number of smaller enhancements. This page lists a few of the biggest changes, including any potentially breaking changes, but is by no means comprehensive: there have been over 250 commits to fix bugs or add new functionality in 10.x! For a comprehensive list of changes, see the CHANGELOG.
 
-The recommended method of upgrading is to ensure that all non-BLT dependencies (especially Drupal core and Drupal modules) are already up-to-date, then run `composer require acquia/blt:^10.0.0 --no-update && composer update`. This should automatically run a BLT update script. Make sure to follow any instructions provided by the script (including running `composer update --lock` afterwards), and review and commit any changes.
+The recommended method of upgrading is to ensure that all dependencies (especially BLT, Drupal core, and Drupal modules) are already up-to-date, then run `composer require acquia/blt:^10.0.0 --no-update && composer update`. This should automatically run a BLT update script. Make sure to follow any instructions provided by the script (including running `composer update --lock` afterwards), and review and commit any changes.
 
 Note that as of this release, BLT 9.2.x will receive only security fixes for the next 6 months per the support policy in the README.
 
@@ -22,7 +22,7 @@ BLT now supports Drush 9.6, DrupalVM 5, Drupal 8.7, and defaults to PHP 7.2.
 
 ### Deprecated packages
 
-BLT no longer supports PhantomJS or PHP 5.6.
+BLT no longer supports PhantomJS (#3580), PHP 5.6, or the Beetbox base box for DrupalVM.
 
 ### BLT plugins
 
@@ -45,3 +45,11 @@ You can now run Drupal tests as part of BLT's test suite out of the box.
 The location and contents of settings files have been revamped to allow for easier and more consistent organization, especially on multisite setups and on Acquia hosting.
 
 #3599 changed the order in which settings files are included to ensure that projects can always override BLT-provided settings in each environment. Because the order has changed slightly from 9.2.x, projects that define custom settings (i.e. in `docroot/sites/default/settings`) should ensure that they still function as expected.
+
+In #3570, we removed all of the global environment status variables (such as $is_ah_env, $is_dev_env, etc...) from blt.settings.php. If you have custom settings files that relied on these variables, you should replace the variables with calls to methods on the new EnvironmentDetector class.
+
+In #3537, we changed how **custom settings files** are included. If you maintain custom settings files in docroot/sites/settings named anything other than global.settings.php, you will need to regenerate global.settings.php from default.global.settings.php.
+
+If you are using a **server-side "secret" include file** on Acquia Cloud, the location for this file has changed. See #3478 for details.
+
+If you are using **private files on Acquia Cloud**, the location of this private files directory has changed. See #3483 for details.
