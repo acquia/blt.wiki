@@ -20,6 +20,10 @@ BLT now supports Drush 9.6, DrupalVM 5, Drupal 8.7, and defaults to PHP 7.2.
 
 **Pipelines users**: note that Drush 9.6.2 has a critical bug that will cause Pipelines builds to fail. Use Drush 9.5 until Drush 9.6.3 is released. See #3513 for details.
 
+### Deprecated packages
+
+BLT no longer supports PhantomJS or PHP 5.6.
+
 ### BLT plugins
 
 BLT 9.2.x allowed projects to define custom commands and override existing commands, but only within the scope of the current project.
