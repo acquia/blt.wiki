@@ -1,8 +1,14 @@
 BLT 10.x brings a few major architectural changes from 9.2.x, as well as a large number of smaller enhancements. This page lists a few of the biggest changes, including any potentially breaking changes, but is by no means comprehensive: there have been over 250 commits to fix bugs or add new functionality in 10.x! For a comprehensive list of changes, see the CHANGELOG.
 
-The recommended method of upgrading is to ensure that all dependencies (especially BLT, Drupal core, and Drupal modules) are already up-to-date, then run `composer require acquia/blt:^10.0.0 --no-update && composer update`. This should automatically run a BLT update script. Make sure to follow any instructions provided by the script (including running `composer update --lock` afterwards), and review and commit any changes.
-
 Note that as of this release, BLT 9.2.x will receive only security fixes for the next 6 months per the support policy in the README.
+
+## How to upgrade
+
+First review the major changes below to ensure that you are ready to upgrade.
+
+Then ensure that all dependencies (especially BLT, Drupal core, and Drupal modules) are already up-to-date. Specifically, you must be using BLT version 9.2.6 or greater to avoid an error during the update process. We also recommend that you have all other dependencies up to date so that you can run `composer update` without a package whitelist.
+
+Finally run `composer require acquia/blt:^10.0.0 --no-update && composer update`. This should automatically run a BLT update script. Make sure to follow any instructions provided by the script (including running `composer update --lock` afterwards), and review and commit any changes.
 
 ## Major enhancements / potentially breaking changes
 
