@@ -59,3 +59,7 @@ In #3537, we changed how **custom settings files** are included. If you maintain
 If you are using a **server-side "secret" include file** on Acquia Cloud, the location for this file has changed. See #3478 for details.
 
 If you are using **private files on Acquia Cloud**, the location of this private files directory has changed. See #3483 for details.
+
+### Profile splits
+
+BLT no longer supports profile-based configuration splits. If you need to use profile splits, you should try a different method as described in https://github.com/acquia/blt/issues/3575
